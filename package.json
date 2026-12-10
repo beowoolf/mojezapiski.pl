@@ -61,7 +61,7 @@
     "eslint-config-prettier": "^10.1.8",
     "happy-dom": "^21.0.4",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.2",
+    "lint-staged": "^17.6.3",
     "postcss": "^8.5.33",
     "postcss-html": "^2.0.1",
     "prettier": "^3.10.1",
