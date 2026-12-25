@@ -55,7 +55,7 @@
     "@nuxt/test-utils": "^4.5.0",
     "@types/node": "^26.6.12",
     "@vitejs/plugin-vue": "^6.1.1",
-    "@vue/compiler-dom": "^3.5.45",
+    "@vue/compiler-dom": "^3.5.48",
     "@vue/test-utils": "^2.6.0",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.1.9",
