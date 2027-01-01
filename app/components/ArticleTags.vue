@@ -49,7 +49,10 @@ console.log({ articleTags })
     <ul class="article-tags" :class="{ expanded: expanded }">
       <!-- list out tags with links -->
       <li v-for="(tag, n) in articleTags" :key="n" class="tag">
-        <NuxtLink :to="`/blog/tags/${tag}`" class="font-semibold">
+        <NuxtLink
+          :to="`/blog/tags/${encodeURIComponent(tag)}`"
+          class="font-semibold"
+        >
           {{ tag }}
         </NuxtLink>
       </li>

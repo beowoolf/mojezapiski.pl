@@ -40,7 +40,7 @@
                     ? 'btn-primary'
                     : 'btn-primary'
                 "
-                :to="'/blog/tags/' + tag"
+                :to="'/blog/tags/' + encodeURIComponent(tag)"
                 :title="'Zobacz wszystkie posty w ' + tag"
                 >{{ tag }}</NuxtLink
               >

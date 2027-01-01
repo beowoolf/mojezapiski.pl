@@ -1,13 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { $fetch, fetch, setup } from '@nuxt/test-utils/e2e'
+import { $fetch, fetch } from '@nuxt/test-utils/e2e'
 
-describe('robots.txt', async () => {
-  await setup({
-    rootDir: process.cwd(),
-    // Windows + full Nuxt build needs a generous timeout
-    setupTimeout: 240_000,
-  })
-
+describe('robots.txt', () => {
   it('returns HTTP 200 (not 404)', async () => {
     const response = await fetch('/robots.txt')
     expect(response.status).toBe(200)

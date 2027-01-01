@@ -2,7 +2,7 @@
 
 <script setup>
 const { path } = useRoute()
-const { data } = await useAsyncData(`content-${path}`, async () => {
+const { data, error } = await useAsyncData(`content-${path}`, async () => {
   // fetch document where the document path matches with the current route
   const article = await queryCollection('content').path(path).first()
   // get the surround information,
@@ -16,6 +16,17 @@ const { data } = await useAsyncData(`content-${path}`, async () => {
     surround,
   }
 })
+
+if (error.value) {
+  throw createError({ ...error.value, fatal: true })
+}
+if (!data.value?.article) {
+  throw createError({
+    statusCode: 404,
+    statusMessage: 'Page Not Found',
+    fatal: true,
+  })
+}
 
 // destructure `prev` and `next` value from data
 const [prev, next] = data.value.surround || []
@@ -62,7 +73,7 @@ useMySEO(
                       ? 'btn-primary'
                       : 'btn-primary'
                   "
-                  :to="'/blog/tags/' + tag"
+                  :to="'/blog/tags/' + encodeURIComponent(tag)"
                   :title="'Zobacz wszystkie posty w ' + tag"
                   >{{ tag }}</NuxtLink
                 >
