@@ -109,12 +109,17 @@ export default defineNuxtConfig({
         },
       ],
     },
-    workbox: {
+    generateSW: {
       globPatterns: ['**/*.{js,css,html,ico,svg,woff2}'],
+      // Moduł PWA sam dodaje **/_payload.json, którego build SSR nie generuje.
+      globStrict: false,
+      // Domyślne "/" nie trafia do precache w SSR i przerywa start SW.
+      navigateFallback: null,
       runtimeCaching: [
         {
+          // Generator SW nie obsługuje wywołania .test() na literale regex.
           urlPattern: ({ url }) =>
-            /\.(?:png|jpe?g|webp|pdf)$/i.test(url.pathname),
+            url.pathname.match(/\.(?:png|jpe?g|webp|pdf)$/i) !== null,
           handler: 'CacheFirst',
           options: {
             cacheName: 'public-media',
